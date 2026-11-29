@@ -28,6 +28,7 @@ from commishdesk.narrate import safety
 from commishdesk.narrate.llm import build_weekly_payload
 from commishdesk.narrate.weekly_template import render_weekly_issue
 from commishdesk.render import _weekly_model as wm
+from commishdesk.render import weekly_email as we
 from commishdesk.render.discord import render_weekly_discord_post, utf16_len
 from commishdesk.render.enhancer import EnhancerRejected, validate_page
 from commishdesk.render.weekly_email import ISSUE_URL_MARKER, SITE_URL_MARKER, render_weekly_email
@@ -283,8 +284,12 @@ def test_clinched_and_eliminated_are_word_pills_with_no_bar_or_percent(bare: Wee
     assert clinched is not None and "po-bar" not in clinched.group(1) and "%" not in clinched.group(1)
     eliminated = re.search(r'<li class="po-row" aria-label="[^"]*eliminated[^"]*">(.*?)</li>', body, re.S)
     assert eliminated is not None and "po-bar" not in eliminated.group(1) and "%" not in eliminated.group(1)
-    text = _email(doc).text
-    assert "Clinched" in text and "Eliminated" in text
+    email = _email(doc)
+    assert "Clinched" in email.text and "Eliminated" in email.text
+    # the rendered pill carries exactly the declarations its dark-scheme override selects on
+    pill = f"background-color:{we.INK};color:{we.ON_MAST};border:2px solid {we.INK}"
+    assert re.search(rf'<span [^>]*style="[^"]*{pill}', email.html)
+    assert f'[style*="{pill}"]{{background-color:{we.D_INK}!important;' in email.html
 
 
 def test_a_tiny_live_chance_reads_under_one_percent_never_zero(bare: WeeklyFacts) -> None:

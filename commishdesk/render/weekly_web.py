@@ -2,8 +2,8 @@
 
 :func:`render_weekly_web` turns the weekly Facts JSON plus the narrated
 :class:`~commishdesk.narrate.weekly_template.WeeklyIssue` into one
-``<!doctype html>`` string: the approved Story 5.13 design (Tuesday Morning
-theme, Editorial layout) with inline CSS, embedded fonts, hand-authored inline
+``<!doctype html>`` string: the approved Story 5.13 design (Editorial
+layout) with inline CSS, embedded fonts, hand-authored inline
 SVG and no external request. Story 6.0c (AD-40) moves the interaction script
 and its motion CSS behind the optional
 :class:`~commishdesk.render.enhancer.WebEnhancer` seam: without one the page

@@ -6,7 +6,7 @@ imports it for the self-contained web page; a future
 ``commishdesk.render.charts_static`` (Story 4.2) imports the same palette +
 formatters for the static-PNG helper — no import cycle, no shared mutable state.
 
-Story 5.14a adds the weekly Issue's separate Tuesday Morning token set and
+Story 5.14a adds the weekly Issue's separate token set and
 :func:`build_weekly_style`, which inlines the embedded WOFF2 faces shipped in
 ``render/fonts/`` (read through :mod:`importlib.resources`). Story 5B.3 adds
 the power-rank bump chart rules (grid, model / published strokes, hover + pin
@@ -419,9 +419,8 @@ def build_style() -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Story 5.14a — the weekly Issue's "Tuesday Morning" theme (values only) and
-# its embedded type. A separate token set: the draft-recap tokens above are
-# untouched.
+# Story 5.14a — the weekly Issue's theme (values only) and its embedded type.
+# A separate token set: the draft-recap tokens above are untouched.
 # --------------------------------------------------------------------------- #
 
 #: Display / body stacks for the weekly page. The named family is the embedded
@@ -429,50 +428,53 @@ def build_style() -> str:
 WEEKLY_FONT_DISPLAY = '"Bricolage Grotesque", "Helvetica Neue", Arial, system-ui, sans-serif'
 WEEKLY_FONT_BODY = '"DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif'
 
-#: Tuesday Morning, light. Surface / emphasis / status roles from the approved
-#: design decisions; ``--good-text`` / ``--bad-text`` are the WCAG-AA text
-#: variants (the design's good ``#1E9E6A`` and bad ``#E5484D`` are 3.41 and 3.91
-#: on card, so they stay as fills and bars only). ``--good-fill`` is the
-#: status fill that carries text (a stat tile, a solid chip).
+#: The weekly Issue, light (Story 9B.6c). Shared roles take the values of the app's
+#: ``web/src/styles/tokens.css`` (9B.1 gate 1); ``tests/test_issue_tokens.py`` pins the
+#: mapping and lists the exceptions. ``--good-text`` / ``--bad-text`` are the WCAG-AA
+#: text colours (``--good`` ``#1E9E6A`` and ``--bad`` ``#E5484D`` are 3.41 and 3.91 on
+#: card, so they stay as fills and bars only). ``--good-fill`` is the status fill that
+#: carries text (a stat tile, a solid chip); ``--control`` borders interactive controls;
+#: ``--mast`` / ``--on-mast`` are the email masthead (the web masthead stays light).
 WEEKLY_LIGHT_TOKENS: dict[str, str] = {
-    "--paper": "#FBF7EF",
-    "--paper-2": "#F4EEE0",
+    "--paper": "#FAFAFA",
+    "--paper-2": "#F1F1F4",
     "--card": "#FFFFFF",
     "--ink": "#1F2140",
     "--ink-2": "#5A5D7A",
     "--ink-3": "#9A9CB2",
-    "--line": "#ECE4D4",
+    "--line": "#E6E6EB",
     "--rule": "#1F2140",
+    "--control": "#7478A6",
     "--emph": "#4C5BD4",
     "--on-emph": "#FFFFFF",
-    "--emph-wash": "#4c5bd41c",
+    "--emph-wash": "#4C5BD41A",
     "--good": "#1E9E6A",
     "--good-text": "#157F55",
     "--good-fill": "#157F55",
     "--on-good": "#FFFFFF",
-    "--good-wash": "#1e9e6a16",  # lighter than the board's 1c so --good-text on it clears AA
+    "--good-wash": "#1E9E6A16",  # named exception: the app's #157F551A leaves --good-text below AA
     "--bad": "#E5484D",
-    "--bad-text": "#C93338",
-    "--bad-wash": "#e5484d1c",
+    "--bad-text": "#B5333A",
+    "--bad-wash": "#B5333A14",
     "--notable": "#F2B632",
     "--on-notable": "#1F2140",
-    "--notable-wash": "#f2b63230",
+    "--notable-wash": "#F2B63226",
     "--bar": "#4C5BD4",
     "--barlo": "#C9CBE0",
     "--cut": "#5A5D7A",
-    "--hi": "#F0EADB",
+    "--hi": "#F1F1F4",
     "--d1": "#3F6FD8",
     "--d2": "#8E52D0",
     "--d3": "#A08558",
     "--mono-bg": "#5a5d7a1c",
     "--mono-fg": "#5A5D7A",
     "--win-tint": "#F4EFFC",
-    "--shadow": "0 1px 0 #ffffff inset, 0 1px 2px #1f214014",
+    "--mast": "#1F2140",
+    "--on-mast": "#F0EEF8",
 }
 
-#: Tuesday Morning, dark (the ``prefers-color-scheme`` variant). Paper, card,
-#: ink, emphasis, good and bad are the decisions file's values; the rest are
-#: the Power / Transactions boards' dark tokens.
+#: The weekly Issue, dark (the ``prefers-color-scheme`` variant). Shared roles take the
+#: app's dark values; the rest are the Power / Transactions boards' dark tokens.
 WEEKLY_DARK_TOKENS: dict[str, str] = {
     "--paper": "#141527",
     "--paper-2": "#191A30",
@@ -482,20 +484,21 @@ WEEKLY_DARK_TOKENS: dict[str, str] = {
     "--ink-3": "#7F819F",
     "--line": "#2C2E4C",
     "--rule": "#B2B4CE",
+    "--control": "#7C81B8",
     "--emph": "#8C98FF",
     "--on-emph": "#141527",
-    "--emph-wash": "#8c98ff24",
+    "--emph-wash": "#8C98FF24",
     "--good": "#4CC38D",
     "--good-text": "#4CC38D",
     "--good-fill": "#4CC38D",
     "--on-good": "#141527",
-    "--good-wash": "#4cc38d24",
+    "--good-wash": "#4CC38D1F",
     "--bad": "#FF7A7F",
     "--bad-text": "#FF7A7F",
-    "--bad-wash": "#ff7a7f24",
+    "--bad-wash": "#FF7A7F1A",
     "--notable": "#F5C65A",
     "--on-notable": "#141527",
-    "--notable-wash": "#f5c65a24",
+    "--notable-wash": "#F5C65A24",
     "--bar": "#8C98FF",
     "--barlo": "#3D4066",
     "--cut": "#B2B4CE",
@@ -506,7 +509,8 @@ WEEKLY_DARK_TOKENS: dict[str, str] = {
     "--mono-bg": "#b2b4ce24",
     "--mono-fg": "#B2B4CE",
     "--win-tint": "#26284A",
-    "--shadow": "0 1px 0 #ffffff0a inset, 0 1px 2px #00000040",
+    "--mast": "#0E0F1E",
+    "--on-mast": "#F0EEF8",
 }
 
 #: Story 8.16b -- the team identity palette: 16 solid colors (the twelve approved
@@ -631,7 +635,7 @@ body {{
   margin: 0;
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .16em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -642,18 +646,18 @@ body {{
   max-width: 100%;
   min-height: 24px;
   padding: 7px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   border-radius: 999px;
   background: var(--card);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.3;
   text-decoration: underline;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }}
 .toc a:hover {{ border-color: var(--emph); }}
-.toc a:focus-visible {{ outline: 3px solid var(--emph); outline-offset: 3px; }}
+.toc a:focus-visible {{ outline: 2px solid var(--emph); outline-offset: 2px; }}
 .weekly_issue [id] {{ scroll-margin-top: 20px; }}
 
 /* masthead */
@@ -670,7 +674,7 @@ body {{
   margin: 0;
   font-family: {FONT_MONO};
   font-size: 12px;
-  letter-spacing: .24em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -684,12 +688,12 @@ body {{
   overflow-wrap: anywhere;
 }}
 .tiles {{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }}
-.tile {{ border-radius: 14px; padding: 10px 16px; min-width: 96px; }}
+.tile {{ border-radius: 12px; padding: 10px 16px; min-width: 96px; }}
 .tile .k {{
   display: block;
   font-family: {FONT_MONO};
-  font-size: 10px;
-  letter-spacing: .14em;
+  font-size: 11px;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }}
 .tile .v {{
@@ -709,7 +713,7 @@ body {{
 .notice {{
   margin: 0;
   padding: 16px 20px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 2px solid var(--bad);
   background: var(--bad-wash);
 }}
@@ -717,7 +721,7 @@ body {{
   margin: 0 0 4px;
   font-family: {FONT_MONO};
   font-size: 12px;
-  letter-spacing: .16em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--bad-text);
 }}
@@ -731,7 +735,7 @@ body {{
   margin: 0;
   font-family: {FONT_MONO};
   font-size: 11.5px;
-  letter-spacing: .18em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -740,7 +744,7 @@ body {{
   flex: none;
   width: 28px;
   height: 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--dash, var(--emph));
 }}
 .dash-good {{ --dash: var(--good); }}
@@ -756,9 +760,7 @@ body {{
   letter-spacing: -.01em;
   text-wrap: balance;
 }}
-.card {{ background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }}
-/* big section panels are lightly rounded; the cards inside them a little more */
-.lead-main, .table-card, .luck-card, .tx {{ border-radius: 10px; }}
+.card {{ background: var(--card); border: 1px solid var(--line); border-radius: 16px; }}
 {_TEAM_COLOR_CSS}
 /* a team name in running text or a card: bold, ink, a thin underline in the team color
    (dotted from the 17th team on, so the style tells the two sets apart) */
@@ -771,7 +773,7 @@ body {{
   text-decoration-color: var(--c, currentColor);
 }}
 .tm.td {{ text-decoration-style: dotted; text-decoration-thickness: 2px; }}
-.prose {{ margin-top: 18px; color: var(--ink-2); font-size: 15.5px; }}
+.prose {{ margin-top: 18px; color: var(--ink-2); font-size: 16px; }}
 .prose p {{ margin: 0 0 10px; max-width: 70ch; overflow-wrap: break-word; break-inside: avoid; }}
 /* section blurbs under the tables and card grids span their whole section */
 section > .prose p, .luck-grid > .prose p {{ max-width: none; }}
@@ -779,8 +781,8 @@ section > .prose p, .luck-grid > .prose p {{ max-width: none; }}
 .chip {{
   display: inline-block;
   font-family: {FONT_MONO};
-  font-size: 10.5px;
-  letter-spacing: .08em;
+  font-size: 11px;
+  letter-spacing: .06em;
   text-transform: uppercase;
   padding: 3px 10px;
   border-radius: 999px;
@@ -815,12 +817,12 @@ section > .prose p, .luck-grid > .prose p {{ max-width: none; }}
   letter-spacing: 0;
   line-height: 1;
 }}
-.mg-l {{ width: 36px; height: 36px; border-width: 3px; font-size: 14px; }}
+.mg-l {{ width: 36px; height: 36px; border-width: 3px; font-size: 13px; }}
 .mg-xxl {{ width: 64px; height: 64px; border-width: 4px; font-size: 24px; }}
 svg.chart {{ display: block; max-width: 100%; height: auto; }}
 :focus-visible {{
-  outline: 3px solid var(--emph);
-  outline-offset: 3px;
+  outline: 2px solid var(--emph);
+  outline-offset: 2px;
 }}
 svg .lbl {{ font-family: {FONT_MONO}; font-size: 15px; fill: var(--ink); }}
 svg .lbl-2 {{ font-family: {FONT_MONO}; font-size: 14px; fill: var(--ink-2); }}
@@ -842,12 +844,12 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .lead {{ display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: stretch; }}
 .lead.lead-solo {{ grid-template-columns: minmax(0, 1fr); }}
 .lead-main {{ padding: 34px 38px; }}
-.lead-main .title {{ font-size: clamp(24px, 3vw, 30px); }}
+.lead-main .title {{ font-size: clamp(24px, 3vw, 32px); }}
 .lead-main .prose {{ margin: 0 0 18px; font-size: 18px; line-height: 1.5; }}
 .lead-side {{ display: flex; flex-direction: column; gap: 12px; min-width: 0; }}
 .keynum {{
   flex: 1.5 1 0;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 22px 26px;
   display: flex;
   flex-direction: column;
@@ -859,14 +861,14 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .keynum .k {{
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .16em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
 .keynum .v {{
   font-family: {WEEKLY_FONT_DISPLAY};
   font-weight: 700;
-  font-size: clamp(56px, 6.4vw, 80px);
+  font-size: clamp(56px, 6.4vw, 84px);
   line-height: .95;
   margin-top: 6px;
   color: var(--ink);
@@ -879,7 +881,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   vertical-align: middle;
   width: 22px;
   height: 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   margin-right: 10px;
   background: var(--emph);
 }}
@@ -892,7 +894,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   margin: 8px 0 0;
   font-family: {WEEKLY_FONT_DISPLAY};
   font-weight: 800;
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(26px, 4vw, 40px);
   line-height: 1.05;
   letter-spacing: -.015em;
 }}
@@ -900,7 +902,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   margin: 0;
   font-family: {WEEKLY_FONT_DISPLAY};
   font-weight: 700;
-  font-size: clamp(44px, 6vw, 64px);
+  font-size: clamp(40px, 6vw, 56px);
   line-height: 1;
   color: var(--emph);
   font-variant-numeric: tabular-nums;
@@ -918,7 +920,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 }}
 .award {{
   min-height: 0;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 14px 20px;
   display: flex;
   flex-direction: column;
@@ -932,7 +934,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   align-self: flex-start;
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .16em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -966,13 +968,13 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   flex-direction: column;
   justify-content: flex-start;
   gap: 8px;
-  border-radius: 14px;
+  border-radius: 16px;
 }}
 .game-top {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; }}
 .game-top .by {{
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .12em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -1007,7 +1009,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 }}
 .side.win {{ background: var(--win-tint); border-radius: 12px; }}
 .side.win .tn {{ font-weight: 700; font-size: 16px; color: var(--ink); }}
-.side.win .sc {{ font-size: 28px; color: var(--ink); }}
+.side.win .sc {{ font-size: 26px; color: var(--ink); }}
 .sec-head {{ display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 0 0 12px; }}
 .sec-head .title {{ margin-bottom: 0; }}
 /* one Show details control for the whole Results section. It does nothing without the
@@ -1020,7 +1022,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   gap: 8px;
   min-height: 40px;
   padding: 8px 16px;
-  border: 1px solid var(--emph);
+  border: 1px solid var(--control);
   border-radius: 999px;
   background: var(--emph-wash);
   color: var(--emph);
@@ -1039,10 +1041,10 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   border-bottom: 2px solid currentColor;
   transform: translateY(-2px) rotate(45deg);
 }}
-.detail-all[aria-expanded="true"] {{ background: var(--emph); color: var(--on-emph); }}
+.detail-all[aria-expanded="true"] {{ background: var(--emph); border-color: var(--emph); color: var(--on-emph); }}
 .detail-all[aria-expanded="true"]::after {{ transform: translateY(2px) rotate(-135deg); }}
-.detail-all:hover {{ background: var(--emph); color: var(--on-emph); }}
-.detail-all:focus-visible {{ outline: 3px solid var(--emph); outline-offset: 3px; }}
+.detail-all:hover {{ background: var(--emph); border-color: var(--emph); color: var(--on-emph); }}
+.detail-all:focus-visible {{ outline: 2px solid var(--emph); outline-offset: 2px; }}
 
 /* Story 5B.5 -- expandable matchup and next-week cards */
 .game,
@@ -1056,7 +1058,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   padding: 10px 0 0;
   border-top: 1px solid var(--line);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.45;
 }}
 .game-side-detail + .game-side-detail {{
@@ -1077,7 +1079,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   display: inline-block;
   margin-right: 8px;
   font-family: {FONT_MONO};
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1097,7 +1099,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   justify-content: center;
   min-height: 40px;
   padding: 8px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   border-radius: 999px;
   background: var(--card);
   color: var(--ink-2);
@@ -1109,7 +1111,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 }}
 .toggle-btn:hover,
 .toggle-btn:focus-visible {{ border-color: var(--emph); }}
-.toggle-btn:focus-visible {{ outline: 3px solid var(--emph); outline-offset: 3px; }}
+.toggle-btn:focus-visible {{ outline: 2px solid var(--emph); outline-offset: 2px; }}
 .toggle-btn.is-active {{
   background: var(--emph);
   border-color: var(--emph);
@@ -1130,7 +1132,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   left: 0;
   top: 0;
   height: 100%;
-  border-radius: 6px;
+  border-radius: 999px;
   transition: opacity 160ms linear;
 }}
 .bar-swap .fill-allplay {{
@@ -1162,8 +1164,8 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .st-row .tag {{ text-align: right; }}
 .st-row.below .rk {{ color: var(--ink-2); }}
 .st-row.below .tn {{ font-weight: 500; color: var(--ink-2); }}
-.bar {{ display: block; height: 12px; background: var(--hi); border-radius: 6px; overflow: hidden; }}
-.bar > i {{ display: block; height: 100%; border-radius: 6px; background: var(--bar); }}
+.bar {{ display: block; height: 12px; background: var(--hi); border-radius: 999px; overflow: hidden; }}
+.bar > i {{ display: block; height: 100%; border-radius: 999px; background: var(--bar); }}
 .below .bar > i {{ background: var(--barlo); }}
 .bar.thin {{ height: 8px; border-radius: 4px; }}
 .cutline {{
@@ -1173,7 +1175,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   height: 30px;
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .16em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -1196,7 +1198,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   margin: 14px 0 0;
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   color: var(--ink-2);
 }}
 .pw-head, .pw-row {{
@@ -1209,7 +1211,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   margin-top: 4px;
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .18em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -1221,7 +1223,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .pw-row .ps {{ display: flex; align-items: center; gap: 10px; }}
 .pw-row .ps .bar {{ flex: 1; }}
 .pw-row .ps b {{ width: 40px; text-align: right; font: 500 12.5px {FONT_MONO}; color: var(--ink-2); }}
-.pw-why {{ margin: 0 0 8px 44px; max-width: 70ch; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }}
+.pw-why {{ margin: 0 0 8px 44px; max-width: 70ch; font-size: 13px; line-height: 1.45; color: var(--ink-2); }}
 .pw-row .avg, .pw-row .wk {{ text-align: right; }}
 .up {{ color: var(--good-text); }}
 .down {{ color: var(--bad-text); }}
@@ -1246,11 +1248,11 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   height: 140px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px 16px;
   background: var(--paper-2);
   color: var(--ink-2);
-  font-size: 13.5px;
+  font-size: 13px;
 }}
 .bump-detail p {{ margin: 0; }}
 .bump-detail .bd-team {{
@@ -1280,14 +1282,14 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   background: var(--emph-wash);
   border-radius: 12px;
   padding: 12px 14px;
-  font-size: 13.5px;
+  font-size: 13px;
 }}
 .bump-callout p {{ margin: 0; }}
 .bump-callout p + p {{ margin-top: 6px; }}
 .bump-callout .bd-title {{
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .16em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--emph);
   margin-bottom: 6px;
@@ -1304,7 +1306,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   border-radius: 12px;
   background: var(--card);
   color: var(--ink);
@@ -1312,7 +1314,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   text-align: left;
   cursor: pointer;
 }}
-.hit-mg.mg {{ width: 24px; height: 24px; font-size: 10px; }}
+.hit-mg.mg {{ width: 24px; height: 24px; font-size: 11px; }}
 .hit .hit-tn {{
   flex: 1;
   min-width: 0;
@@ -1321,7 +1323,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 }}
 .hit .hit-state {{
   font-family: {FONT_MONO};
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--emph);
@@ -1449,7 +1451,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-radius: 14px;
+  border-radius: 16px;
 }}
 /* the Game of the week: a 2px gold border only (no tint, no glow, no badge) */
 .nw.gotw {{ border: 2px solid var(--gold); }}
@@ -1482,8 +1484,8 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   background: var(--paper-2);
   color: var(--ink-2);
   font-family: {FONT_MONO};
-  font-size: 10.5px;
-  letter-spacing: .1em;
+  font-size: 11px;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }}
 .nw-vs .vs {{
@@ -1501,7 +1503,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .lab {{
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .18em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -1555,7 +1557,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   line-height: 1.4;
   padding: 0 6px;
   border: 1px dashed var(--ink-2);
-  border-radius: 6px;
+  border-radius: 4px;
   color: var(--ink-2);
   vertical-align: baseline;
 }}
@@ -1590,7 +1592,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .vc-none {{ border-style: dotted; border-color: var(--ink-2); color: var(--ink-2); }}
 .tg-lineup {{ margin: 8px 0 0; font-family: {FONT_MONO}; font-size: 12.5px; color: var(--ink-2); }}
 .tg-without {{ margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }}
-.tg-banner, .tg-note, .tg-context, .tg-ungraded {{ margin: 0; font-size: 14px; color: var(--ink); }}
+.tg-banner, .tg-note, .tg-context, .tg-ungraded {{ margin: 0; font-size: 14.5px; color: var(--ink); }}
 .tg-banner {{
   padding: 8px 12px;
   border: 1px dashed var(--ink-2);
@@ -1604,7 +1606,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   cursor: pointer;
   font-family: {FONT_MONO};
   font-size: 12px;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }}
@@ -1619,7 +1621,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   overflow-wrap: anywhere;
 }}
 .tg-source a {{ color: var(--emph); text-decoration: underline; }}
-.tg-none {{ margin: 12px 0 0; font-size: 14px; color: var(--ink-2); }}
+.tg-none {{ margin: 12px 0 0; font-size: 14.5px; color: var(--ink-2); }}
 .tg-locked {{ grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }}
 .tg-q {{
   margin: 0;
@@ -1643,12 +1645,12 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .tg-btn {{
   align-self: flex-start;
   padding: 8px 16px;
-  border: 1px solid var(--ink-3);
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
   color: var(--ink-2);
   font: inherit;
-  font-size: 14px;
+  font-size: 14.5px;
   cursor: not-allowed;
 }}
 
@@ -1676,8 +1678,8 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
 .po-row .rk {{ font-family: {WEEKLY_FONT_DISPLAY}; font-weight: 700; font-size: 18px; text-align: right; }}
 .po-row .tn {{ font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }}
 .po-main {{ display: grid; grid-template-columns: minmax(48px, 1fr) 52px; align-items: center; gap: 10px; }}
-.po-bar {{ display: block; height: 10px; background: var(--hi); border-radius: 5px; overflow: hidden; }}
-.po-bar > i {{ display: block; height: 100%; border-radius: 5px; background: var(--emph); }}
+.po-bar {{ display: block; height: 10px; background: var(--hi); border-radius: 999px; overflow: hidden; }}
+.po-bar > i {{ display: block; height: 100%; border-radius: 999px; background: var(--emph); }}
 .po-pct {{ font-family: {FONT_MONO}; font-size: 13px; color: var(--ink); text-align: right; }}
 .po-pill {{
   grid-column: 1 / -1;
@@ -1688,7 +1690,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   border-radius: 999px;
   font-family: {FONT_MONO};
   font-size: 11px;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
   text-transform: uppercase;
   font-weight: 500;
 }}
@@ -1709,7 +1711,7 @@ svg .name {{ font-family: {WEEKLY_FONT_BODY}; font-size: 14px; font-weight: 700;
   cursor: pointer;
   font-family: {FONT_MONO};
   font-size: 12px;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }}
 .po-details ul {{ list-style: none; margin: 4px 0 0; padding: 0; }}
@@ -1744,9 +1746,10 @@ footer p {{ margin: 0; }}
   .sec-head {{ flex-wrap: wrap; }}
   .st-row {{ grid-template-columns: 22px minmax(0, 1fr) 36px 42px auto; gap: 8px; }}
   .st-row .bar, .st-row .mg {{ display: none; }}
-  .po-row {{ grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; }}
-  .po-row .mg {{ display: none; }}
-  .po-main {{ grid-template-columns: 48px 44px; }}
+  .po-row {{ grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 8px; padding: 6px 0; }}
+  .po-row .mg, .po-row .po-bar {{ display: none; }}
+  .po-main {{ grid-template-columns: auto; justify-content: end; justify-items: end; }}
+  .po-pill {{ justify-self: end; }}
   .po-chg {{ display: none; }}
   .po-details {{ display: block; }}
   .po-extra {{ grid-column: 2 / -1; justify-content: flex-start; gap: 12px; }}
@@ -1774,7 +1777,7 @@ WEEKLY_HISTORY_CSS = """
   display: block;
   margin-bottom: 2px;
   font-family: ui-monospace, Menlo, monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--emph);
@@ -1788,7 +1791,7 @@ WEEKLY_HISTORY_CSS = """
 
 def build_weekly_style(*, history: bool = False) -> str:
     """The weekly Issue's inline stylesheet (CSS text, no ``<style>`` tags):
-    the embedded ``@font-face`` rules, the Tuesday Morning tokens in the same
+    the embedded ``@font-face`` rules, the weekly tokens in the same
     three-block light / dark pattern as :func:`build_style`, then the page CSS.
     Themes are values only — every rule reads a ``var(--…)`` token. ``history`` (Story 9B.4)
     appends the history-line rules, and only then."""

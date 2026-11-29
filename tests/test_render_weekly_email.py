@@ -191,7 +191,7 @@ def test_the_masthead_survives_dark_client_inversion() -> None:
 
 def test_text_colours_are_the_aa_roles_and_ink3_carries_nothing() -> None:
     html = _parts(_raw(published=True)).html
-    assert we.GOOD_TEXT == "#157F55" and we.BAD_TEXT == "#C93338"
+    assert we.GOOD_TEXT == "#157F55" and we.BAD_TEXT == "#B5333A"
     assert "#9A9CB2" not in html  # ink-3 is never used in the light email
     for colour in (we.INK, we.INK2, we.GOOD_TEXT, we.BAD_TEXT, we.EMPH_TEXT):
         assert _contrast(colour, we.CARD) >= 4.5, colour
@@ -606,18 +606,18 @@ def test_dark_block_maps_text_fill_and_border_separately_with_the_board_palette(
     rules = _dark_rules(_parts(_raw()).html)
     # fills
     assert rules[("background-color", "#FFFFFF")][0] == "#1D1F38"  # card
-    assert rules[("background-color", "#FBF7EF")][0] == "#141527"  # paper
+    assert rules[("background-color", "#FAFAFA")][0] == "#141527"  # paper
     assert rules[("background-color", "#1F2140")][0] == "#0E0F1E"  # masthead
-    assert rules[("background-color", "#F0EADB")][0] == "#24264A"
+    assert rules[("background-color", "#F1F1F4")][0] == "#24264A"
     # text: the same light hex plays a different role, so it gets a different dark value
     assert rules[("color", "#1F2140")][0] == "#F0EEF8"  # ink text (the masthead fill is #0E0F1E)
-    assert rules[("color", "#FFFFFF")][0] == "#F0EEF8"  # white on the masthead
+    assert rules[("color", "#F0EEF8")][0] == "#F0EEF8"  # the masthead text (--on-mast)
     assert rules[("color", "#5A5D7A")][0] == "#B2B4CE"
     assert rules[("color", "#3E4CC2")][0] == "#A9B2FF"
     assert rules[("color", "#157F55")][0] == rules[("color", "#0E6B45")][0] == "#4CC38D"
-    assert rules[("color", "#C93338")][0] == rules[("color", "#A9282D")][0] == "#FF7A7F"
+    assert rules[("color", "#B5333A")][0] == rules[("color", "#A9282D")][0] == "#FF7A7F"
     # borders
-    assert rules[("border-color", "#ECE4D4")][0] == "#2C2E4C"
+    assert rules[("border-color", "#E6E6EB")][0] == "#2C2E4C"
     # a text rule never matches a fill declaration, a fill rule only matches fills
     for (prop, _light), (_dark, selector) in rules.items():
         if prop == "color" and 'background-color:' in selector:

@@ -3,7 +3,7 @@
 Every row of the spec's I/O matrix (week 10, the published-rank overlay, a
 nudge with no reason, stood-down sections, a hostile team name), plus the
 page's self-containment, the embedded fonts, the ``<title>`` on every chart,
-WCAG AA contrast for the Tuesday Morning text roles in both themes, the shared
+WCAG AA contrast for the weekly text roles in both themes, the shared
 next-week stakes line, and luck bars that plot ``season.luck`` as-is.
 
 Story 5B.4 adds the luck index's focus / tap preview, its grow-from-zero bar
@@ -345,7 +345,8 @@ def test_render_is_deterministic() -> None:
     assert _page(_raw(published=True)) == _page(_raw(published=True))
 
 
-#: SHA-256 of the static weekly page per committed fixture. History: Story 9.5 re-pinned all three
+#: SHA-256 of the static weekly page per committed fixture. History: Story 9B.6c re-pinned all three
+#: for the 9B.1 gate-1 tokens and CSS (stylesheet only, no markup changed); Story 9.5 re-pinned all three
 #: for the odds block's CSS only (these fixtures carry no odds block, so no markup changed); Story 9.10 re-pinned all
 #: three for the template narrator's new prose (lead de-duplication, varied game, standings,
 #: power and luck sentences); Story 9.7 re-pinned all
@@ -358,9 +359,9 @@ def test_render_is_deterministic() -> None:
 #: these only with a deliberate design change to the page, and regenerate them
 #: by running this test once and copying the printed digests.
 _GOLDEN_SHA256 = {
-    ("week10", "static"): "f82072b3ab3cac07635ea85151061980e114967a880f6383bfec111a935f2a86",
-    ("week10-published", "static"): "328334d89eea3e7aeb33705181b6048489bfbbad247713a21cf9a45d1eee5d93",
-    ("week01", "static"): "24766de2b1f1e8ba5f7a92a27bde6b2bb1ef2369e044fbeb35e9cb219f3b39b6",
+    ("week10", "static"): "8f29c69bfc90b48d25a38908663af84b9396773126ba186a4c307ef7c40b35ca",
+    ("week10-published", "static"): "1c956ea49db352dd767a16146edb9c1838b32e075762587351974644b9437fe9",
+    ("week01", "static"): "59b6f29bb49d720b5caea69a1ef3901ff274daa4f09412196e2b74bdab51ff51",
 }
 
 
@@ -593,7 +594,7 @@ def test_status_text_on_its_wash_meets_wcag_aa(theme: str, fg: str, wash: str) -
 
 def test_light_text_variants_are_the_recorded_values() -> None:
     assert style_mod.WEEKLY_LIGHT_TOKENS["--good-text"] == "#157F55"
-    assert style_mod.WEEKLY_LIGHT_TOKENS["--bad-text"] == "#C93338"
+    assert style_mod.WEEKLY_LIGHT_TOKENS["--bad-text"] == "#B5333A"
 
 
 def test_the_stylesheet_ships_light_and_a_dark_variant() -> None:

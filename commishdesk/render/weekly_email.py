@@ -68,7 +68,7 @@ ISSUE_URL_MARKER = "{{commishdesk:issue-url}}"
 SITE_URL_MARKER = "{{commishdesk:site-url}}"
 
 # --------------------------------------------------------------------------- #
-# Palette — literal hex from Tuesday Morning light, with a dark enhancement
+# Palette — literal hex from the weekly light tokens, with a dark enhancement
 # --------------------------------------------------------------------------- #
 
 _T = WEEKLY_LIGHT_TOKENS
@@ -91,12 +91,15 @@ BARLO = _T["--barlo"]
 TRACK = _T["--hi"]
 CUT = _T["--cut"]
 
-# Roles the shared token set doesn't carry — the approved Email v2 values.
+#: The masthead is dark in both schemes (the web page's masthead stays light).
+MAST = _T["--mast"]
+ON_MAST = _T["--on-mast"]
+
+# Roles the shared token set doesn't carry — email-only text-safe variants and the
+# masthead's secondary text (the approved Email v2 values).
 EMPH_TEXT = "#3E4CC2"
 GOOD_LAB = "#0E6B45"
 BAD_LAB = "#A9282D"
-MAST = "#1F2140"
-ON_MAST = "#FFFFFF"
 MAST_SUB = "#C9CBE0"
 
 D_PAPER = _D["--paper"]
@@ -114,8 +117,8 @@ D_BAR = _D["--bar"]
 D_BARLO = _D["--barlo"]
 D_TRACK = _D["--hi"]
 D_CUT = _D["--cut"]
-D_MAST = "#0E0F1E"
-D_ON_MAST = "#F0EEF8"
+D_MAST = _D["--mast"]
+D_ON_MAST = _D["--on-mast"]
 D_MAST_SUB = "#B2B4CE"
 D_EMPH_TEXT = "#A9B2FF"
 D_GOOD_LAB = "#4CC38D"
@@ -137,28 +140,31 @@ def _blend(fg: str, alpha: float, bg: str) -> str:
     return "#{:02X}{:02X}{:02X}".format(*merged)
 
 
-_ALPHAS = {"emph": 0.11, "good": 0.086, "bad": 0.11, "notable": 0.19}
-_D_ALPHA = 0.14
+def _wash(tokens: dict[str, str], role: str, bg: str) -> str:
+    """The ``--<role>-wash`` token (``#rrggbbaa``: its own colour and alpha) made opaque over *bg*."""
+    value = tokens[f"--{role}-wash"]
+    return _blend(value[:7], int(value[7:9], 16) / 255, bg)
 
-EMPH_WASH_CARD = _blend(EMPH, _ALPHAS["emph"], CARD)
-GOOD_WASH_CARD = _blend(GOOD, _ALPHAS["good"], CARD)
-BAD_WASH_CARD = _blend(BAD, _ALPHAS["bad"], CARD)
-NOTABLE_WASH_CARD = _blend(NOTABLE, _ALPHAS["notable"], CARD)
-EMPH_WASH_PAPER = _blend(EMPH, _ALPHAS["emph"], PAPER)
-GOOD_WASH_PAPER = _blend(GOOD, _ALPHAS["good"], PAPER)
-BAD_WASH_PAPER = _blend(BAD, _ALPHAS["bad"], PAPER)
-NOTABLE_WASH_PAPER = _blend(NOTABLE, _ALPHAS["notable"], PAPER)
+
+EMPH_WASH_CARD = _wash(_T, "emph", CARD)
+GOOD_WASH_CARD = _wash(_T, "good", CARD)
+BAD_WASH_CARD = _wash(_T, "bad", CARD)
+NOTABLE_WASH_CARD = _wash(_T, "notable", CARD)
+EMPH_WASH_PAPER = _wash(_T, "emph", PAPER)
+GOOD_WASH_PAPER = _wash(_T, "good", PAPER)
+BAD_WASH_PAPER = _wash(_T, "bad", PAPER)
+NOTABLE_WASH_PAPER = _wash(_T, "notable", PAPER)
 MONO_BG = _blend(INK2, 0.14, CARD)
 WIN_TINT = _blend(EMPH, 0.07, CARD)
 
-D_EMPH_WASH_CARD = _blend(D_EMPH, _D_ALPHA, D_CARD)
-D_GOOD_WASH_CARD = _blend(D_GOOD, _D_ALPHA, D_CARD)
-D_BAD_WASH_CARD = _blend(D_BAD, _D_ALPHA, D_CARD)
-D_NOTABLE_WASH_CARD = _blend(D_NOTABLE, _D_ALPHA, D_CARD)
-D_EMPH_WASH_PAPER = _blend(D_EMPH, _D_ALPHA, D_PAPER)
-D_GOOD_WASH_PAPER = _blend(D_GOOD, _D_ALPHA, D_PAPER)
-D_BAD_WASH_PAPER = _blend(D_BAD, _D_ALPHA, D_PAPER)
-D_NOTABLE_WASH_PAPER = _blend(D_NOTABLE, _D_ALPHA, D_PAPER)
+D_EMPH_WASH_CARD = _wash(_D, "emph", D_CARD)
+D_GOOD_WASH_CARD = _wash(_D, "good", D_CARD)
+D_BAD_WASH_CARD = _wash(_D, "bad", D_CARD)
+D_NOTABLE_WASH_CARD = _wash(_D, "notable", D_CARD)
+D_EMPH_WASH_PAPER = _wash(_D, "emph", D_PAPER)
+D_GOOD_WASH_PAPER = _wash(_D, "good", D_PAPER)
+D_BAD_WASH_PAPER = _wash(_D, "bad", D_PAPER)
+D_NOTABLE_WASH_PAPER = _wash(_D, "notable", D_PAPER)
 D_MONO_BG = _blend(D_INK2, 0.14, D_CARD)
 D_WIN_TINT = _blend(D_EMPH, 0.07, D_CARD)
 
@@ -350,6 +356,12 @@ def _dark_overrides() -> str:
     # Dark text on the amber game-of-the-week header keeps the board's on-emphasis ink.
     rules.append(
         f'[style*="background-color:{NOTABLE};color:{INK}"]{{color:{D_PAPER}!important;}}'
+    )
+    # The solid Clinched pill is an ink fill, not the masthead (which shares its light hex):
+    # it inverts to a light fill and edge with dark text, as on the web page.
+    rules.append(
+        f'[style*="background-color:{INK};color:{ON_MAST};border:2px solid {INK}"]'
+        f"{{background-color:{D_INK}!important;color:{D_PAPER}!important;border-color:{D_INK}!important;}}"
     )
     return "@media (prefers-color-scheme: dark){\n" + "\n".join(rules) + "\n}"
 
