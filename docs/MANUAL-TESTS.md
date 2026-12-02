@@ -279,6 +279,25 @@ These are done once (or once per milestone), not on a schedule.
 
 ---
 
+## 9B.6c The Issue and email on the shared design system (browser, Gmail light and dark)
+
+- **What to do:** run one local weekly build for a mid-season week with playoff odds and history on. View the web
+  Issue at 320 px and desktop in light and dark; tab through the "Jump to" links and buttons; look at the playoff
+  odds block at 320 px (a long team name, a clinched and an eliminated row if the week has them). With the `charts`
+  extra, write the PNGs from `charts_static.render_cards` and `charts_static.panel_png` and open all four (two social
+  cards, two chart panels). Send the email to a real Gmail inbox and view it on a phone and on desktop, light and
+  dark.
+- **Expected:** the page is off-white (`#FAFAFA`) in light, with 16 px cards, no card shadow, a thin indigo-grey
+  border on every button and "Jump to" link, and a 2 px indigo focus ring; the web masthead stays light with its ink
+  rule; at 560 px and below each odds row shows rank, name and percent (or the Clinched / Eliminated pill) on one
+  row with no bar, the bye and division line sitting under its own team, and no horizontal scroll; text is readable
+  everywhere in both themes; the two chart panels show the new light rule and negative-delta colours (the two social cards use dark
+  values that did not change, so they look as before) and nothing is clipped; in Gmail the masthead is
+  dark in both schemes, washes and chips are readable, no warm-paper tint remains and the message is not clipped.
+- **Last run:** not run yet -- the Preview view waits for 9B.12's tag and pin.
+
+---
+
 ## Change log
 
 - **2026-09-10** — file created. Seeded from the `**Manual checks:**` blocks of

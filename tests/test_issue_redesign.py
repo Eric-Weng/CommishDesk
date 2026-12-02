@@ -621,8 +621,7 @@ def test_the_luck_graphic_is_left_and_the_words_right() -> None:
 def test_spacing_rounding_and_full_width_blurbs() -> None:
     css = _page(_raw()).split("<style>", 1)[1].split("</style>", 1)[0]
     assert re.search(r"\.paper \{[^}]*gap: 30px;", css)
-    assert ".lead-main, .table-card, .luck-card, .tx { border-radius: 10px; }" in css
-    assert re.search(r"\.card \{[^}]*border-radius: 14px;", css)
+    assert re.search(r"\.card \{[^}]*border-radius: 16px;", css)  # section panels and cards alike
     assert "section > .prose p, .luck-grid > .prose p { max-width: none; }" in css
 
 
